@@ -18,15 +18,23 @@ public class jugador : MonoBehaviour
     public float radioEsferaTocaSuelo = 0.1f;
     public Transform compruebaSuelo;
 
+    private Animator animator;
+
      void Start()
     {
         rb2d = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
     }
-    void Update()
+    private void Update()
     {
 
         rb2d.linearVelocity = new Vector2(movimientoX * velocidad, rb2d.linearVelocity.y);
-    }
+        if(movimientoX == 0)
+        {
+            animator.SetBool("isRunning", false);
+        }
+    
+        }
     private void FixedUpdate()
     {
         estaEnSuelo = Physics2D.OverlapCircle(compruebaSuelo.position, radioEsferaTocaSuelo, layerSuelo);
@@ -36,8 +44,8 @@ public class jugador : MonoBehaviour
     {
        
         movimientoX = inputMovimiento.Get<Vector2>().x;
+        animator.SetBool("isRunning",true);
 
-       
         if (movimientoX != 0)
         {
             transform.localScale = new Vector3(Mathf.Sign(movimientoX), 1, 1);
